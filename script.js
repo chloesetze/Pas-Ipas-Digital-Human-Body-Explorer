@@ -12,13 +12,77 @@ window.addEventListener("scroll", () => {
 });
 
 menuToggle.addEventListener("click", () => {
-    nav.classList.toggle("open");
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
 nav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
     });
+});
+
+document.addEventListener("click", event => {
+    if (
+        nav.classList.contains("open") &&
+        !nav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+});
+
+// Rapi saat berpindah bagian halaman.
+nav.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+        const target = document.querySelector(link.getAttribute("href"));
+
+        if (!target) return;
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", link.getAttribute("href"));
+    });
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 768 && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+});
+
+// Menghilangkan tombol tambah/titik organ yang mengganggu tampilan utama.
+document.querySelectorAll(".hotspot").forEach(button => {
+    button.style.setProperty("display", "none", "important");
+    button.setAttribute("aria-hidden", "true");
+    button.setAttribute("tabindex", "-1");
+});
+
+document.querySelectorAll("button, a, [role='button']").forEach(button => {
+    const label = (
+        button.textContent.trim() ||
+        button.getAttribute("aria-label") ||
+        ""
+    ).toLowerCase();
+
+    if (
+        label === "+" ||
+        label.includes("tombol tambah") ||
+        /(^|[-_])(plus|fab|add)([-_] |$)/i.test(
+            `${button.id} ${button.className}`
+        )
+    ) {
+        button.style.setProperty("display", "none", "important");
+        button.setAttribute("aria-hidden", "true");
+        button.setAttribute("tabindex", "-1");
+    }
+});
+
+document.querySelectorAll("main section[id], section[id]").forEach(section => {
+    section.style.scrollMarginTop = "96px";
 });
 
 
@@ -58,6 +122,8 @@ const organDescription = document.getElementById("organDescription");
 
 document.querySelectorAll(".hotspot").forEach(button => {
 
+    if (button.style.display === "none") return;
+
     button.addEventListener("click", () => {
 
         const organ = organData[button.dataset.organ];
@@ -75,6 +141,20 @@ document.querySelectorAll(".hotspot").forEach(button => {
 
 document.getElementById("closePopup").addEventListener("click", () => {
     organPopup.classList.remove("show");
+});
+
+organPopup.addEventListener("click", event => {
+    if (event.target === organPopup) {
+        organPopup.classList.remove("show");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        organPopup.classList.remove("show");
+    }
 });
 
 
