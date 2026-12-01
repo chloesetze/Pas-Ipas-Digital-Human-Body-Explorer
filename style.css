@@ -1,13 +1,13 @@
 
 :root {
-    --background: #07130f;
-    --surface: #0d211a;
-    --surface-light: #122b22;
-    --green: #20d49a;
-    --green-light: #55e7b7;
-    --white: #f3f7f4;
-    --muted: #a6b9ae;
-    --border: rgba(255,255,255,.11);
+    --background: #f7f3eb;
+    --surface: #fffefa;
+    --surface-light: #eee7da;
+    --green: #b79a72;
+    --green-light: #d0bd9f;
+    --white: #463f35;
+    --muted: #81786c;
+    --border: rgba(92,78,59,.16);
     --heading: "Outfit", sans-serif;
     --body: "DM Sans", sans-serif;
 }
@@ -69,13 +69,13 @@ img {
     left: 0;
     right: 0;
     z-index: 100;
-    background: rgba(5,17,13,.22);
+    background: rgba(247,243,235,.88);
     border-bottom: 1px solid transparent;
     transition: .3s;
 }
 
 .header.scrolled {
-    background: rgba(5,17,13,.96);
+    background: rgba(255,254,250,.97);
     border-color: var(--border);
     backdrop-filter: blur(15px);
 }
@@ -105,7 +105,7 @@ img {
 }
 
 .nav a {
-    color: #d1ded7;
+    color: #746b60;
     font-size: 13px;
     transition: .2s;
 }
@@ -125,13 +125,13 @@ img {
 
 .nav-button:hover {
     background: var(--green);
-    color: #07130f;
+    color: #463f35;
 }
 
 .menu-toggle {
     display: none;
     background: transparent;
-    color: white;
+    color: var(--white);
     border: none;
     font-size: 25px;
     cursor: pointer;
@@ -149,7 +149,7 @@ img {
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: #0b1913;
+    background: var(--surface-light);
 }
 
 .hero-background {
@@ -158,7 +158,7 @@ img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 43%;
+    object-position: 68% center;
 }
 
 .hero-overlay {
@@ -167,13 +167,13 @@ img {
     background:
         linear-gradient(
             90deg,
-            rgba(3,13,9,.96) 0%,
-            rgba(3,13,9,.83) 38%,
-            rgba(3,13,9,.24) 100%
+            rgba(54,46,36,.78) 0%,
+            rgba(54,46,36,.58) 38%,
+            rgba(54,46,36,.12) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(3,13,9,.65),
+            rgba(54,46,36,.38),
             transparent 60%
         );
 }
@@ -183,6 +183,11 @@ img {
     z-index: 3;
     width: min(1240px, calc(100% - 64px));
     margin: 45px auto 0;
+    color: #fff;
+}
+
+.hero .eyebrow {
+    color: #fff;
 }
 
 .eyebrow,
@@ -209,7 +214,7 @@ img {
 }
 
 .hero-subtitle {
-    color: #c6d7cd;
+    color: #f7f3eb;
     font-family: var(--heading);
     font-size: 23px;
     margin-bottom: 5px;
@@ -224,11 +229,11 @@ img {
 }
 
 .hero h1 span {
-    color: var(--green);
+    color: #fff;
 }
 
 .hero-description {
-    color: #c2d1c8;
+    color: #f2ede4;
     max-width: 500px;
     font-size: 15px;
     margin: 26px 0 30px;
@@ -241,7 +246,7 @@ img {
     justify-content: center;
     gap: 14px;
     background: var(--green);
-    color: #052017;
+    color: #463f35;
     border-radius: 7px;
     padding: 13px 21px;
     font-size: 13px;
@@ -265,7 +270,7 @@ img {
     top: calc(100vh - 140px);
     display: flex;
     gap: 45px;
-    color: #c2d3ca;
+    color: #f2ede4;
     font-size: 9px;
     letter-spacing: 1.3px;
 }
@@ -276,7 +281,7 @@ img {
     top: 115px;
     writing-mode: vertical-rl;
     z-index: 3;
-    color: rgba(255,255,255,.75);
+    color: rgba(255,254,250,.85);
     font-size: 9px;
     letter-spacing: 1px;
 }
@@ -287,7 +292,7 @@ img {
     bottom: 28px;
     z-index: 3;
     font-size: 9px;
-    color: #d4e2d9;
+    color: #f7f3eb;
     letter-spacing: 1.5px;
     display: flex;
     gap: 12px;
@@ -337,7 +342,7 @@ img {
     font-size: 23px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 0 0 6px rgba(32,212,154,.18);
+    box-shadow: 0 0 0 6px rgba(183,154,114,.2);
     transition: .2s;
 }
 
@@ -373,7 +378,7 @@ img {
     bottom: 12%;
     width: 260px;
     padding: 22px;
-    background: rgba(8,27,20,.96);
+    background: rgba(255,254,250,.98);
     border: 1px solid var(--green);
     border-radius: 10px;
     box-shadow: 0 15px 40px rgba(0,0,0,.3);
@@ -390,7 +395,7 @@ img {
     top: 7px;
     background: none;
     border: none;
-    color: white;
+    color: var(--white);
     font-size: 23px;
     cursor: pointer;
 }
@@ -525,9 +530,9 @@ img {
     right: 0;
     padding: 23px 15px 10px;
     font-size: 9px;
-    color: white;
+    color: var(--white);
     letter-spacing: 1px;
-    background: linear-gradient(transparent, rgba(0,0,0,.8));
+    background: linear-gradient(transparent, rgba(54,46,36,.72));
 }
 
 .material-text h3 {
@@ -569,7 +574,7 @@ img {
 
 .movement-section {
     padding: 110px 0;
-    background: #0a1914;
+    background: var(--surface-light);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
@@ -590,7 +595,7 @@ img {
 
 .visual-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(32,212,154,.5);
+    border-color: rgba(183,154,114,.55);
 }
 
 .visual-image {
@@ -645,7 +650,7 @@ img {
 .muscle-image {
     min-height: 400px;
     position: relative;
-    background: #10271e;
+    background: var(--surface-light);
 }
 
 .muscle-image img {
@@ -728,7 +733,7 @@ img {
 .mode-buttons {
     display: flex;
     gap: 5px;
-    background: #07150f;
+    background: var(--surface-light);
     padding: 5px;
     border-radius: 8px;
 }
@@ -745,7 +750,7 @@ img {
 
 .mode-button.active {
     background: var(--green);
-    color: #052017;
+    color: #463f35;
     font-weight: 700;
 }
 
@@ -760,10 +765,10 @@ img {
 }
 
 .flow-node {
-    background: #102b21;
-    border: 1px solid rgba(32,212,154,.4);
+    background: #fffefa;
+    border: 1px solid rgba(183,154,114,.42);
     border-radius: 7px;
-    color: #e5eee8;
+    color: #51483d;
     padding: 13px 15px;
     min-width: 120px;
     text-align: center;
@@ -773,8 +778,8 @@ img {
 
 .flow-node.active {
     background: var(--green);
-    color: #062016;
-    box-shadow: 0 0 22px rgba(32,212,154,.3);
+    color: #463f35;
+    box-shadow: 0 0 22px rgba(183,154,114,.25);
     transform: translateY(-4px);
 }
 
@@ -804,7 +809,7 @@ img {
 
 .quiz-section {
     padding: 110px 0;
-    background: #0a1914;
+    background: var(--surface-light);
     border-top: 1px solid var(--border);
 }
 
@@ -878,7 +883,7 @@ img {
 
 .progress-track {
     height: 4px;
-    background: #233a2e;
+    background: #e6dece;
     border-radius: 10px;
     margin: 15px 0 28px;
     overflow: hidden;
@@ -904,7 +909,7 @@ img {
 .answer-option {
     width: 100%;
     border: 1px solid var(--border);
-    background: #11271e;
+    background: #fffefa;
     color: var(--white);
     display: flex;
     align-items: center;
@@ -919,7 +924,7 @@ img {
 
 .answer-option:hover:not(:disabled) {
     border-color: var(--green);
-    background: #17382a;
+    background: #f1ebdf;
 }
 
 .answer-option:disabled {
@@ -932,7 +937,7 @@ img {
     flex: none;
     display: grid;
     place-items: center;
-    background: #1d3a2e;
+    background: #eee7da;
     color: var(--green);
     border-radius: 6px;
     font-weight: 700;
@@ -940,12 +945,12 @@ img {
 
 .answer-option.correct {
     border-color: var(--green);
-    background: rgba(32,212,154,.13);
+    background: rgba(183,154,114,.14);
 }
 
 .answer-option.wrong {
-    border-color: #fa7189;
-    background: rgba(250,113,137,.1);
+    border-color: #b79a72;
+    background: rgba(183,154,114,.1);
 }
 
 .quiz-feedback {
@@ -1033,7 +1038,7 @@ img {
 
 .footer {
     padding: 40px 0;
-    background: #040d09;
+    background: #eee7da;
     border-top: 1px solid var(--border);
 }
 
@@ -1086,7 +1091,7 @@ img {
     gap: 10px;
     padding: 20px;
     background:
-        radial-gradient(circle at center, #18392b, #0b1d15);
+        radial-gradient(circle at center, #fffefa, #eee7da);
     color: var(--green);
     text-align: center;
 }
@@ -1171,7 +1176,7 @@ img {
         padding: 20px;
         flex-direction: column;
         gap: 17px;
-        background: #071710;
+        background: #fffefa;
         border-bottom: 1px solid var(--border);
     }
 
@@ -1184,13 +1189,13 @@ img {
     }
 
     .hero-background {
-        object-position: 56% center;
+        object-position: 76% center;
     }
 
     .hero-overlay {
         background:
-            linear-gradient(90deg, rgba(3,13,9,.94), rgba(3,13,9,.48)),
-            linear-gradient(0deg, rgba(3,13,9,.7), transparent);
+            linear-gradient(90deg, rgba(54,46,36,.72), rgba(54,46,36,.28)),
+            linear-gradient(0deg, rgba(54,46,36,.35), transparent);
     }
 
     .hero-content {
